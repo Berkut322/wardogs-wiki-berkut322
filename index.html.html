@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARDOGS — Официальная База Знаний и Энциклопедия</title>
+    <style>
+        :root {
+            --bg-main: #0b0d10;
+            --bg-elevated: #12151a;
+            --bg-surface: #181c23;
+            --bg-surface-hover: #1f252e;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-accent: rgba(217, 155, 38, 0.45);
+            --accent: #d99b26;
+            --accent-light: #f0b341;
+            --accent-glow: rgba(217, 155, 38, 0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+            --transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            background: rgba(11, 13, 16, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.85rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-logo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-tag {
+            background: linear-gradient(135deg, var(--accent), #b87d14);
+            color: #0b0d10;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Sub-catalog / Tab Navigation */
+        .subcatalog-nav {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            background: var(--bg-elevated);
+            padding: 0.35rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 0.95rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-tab.active {
+            background: var(--accent);
+            color: #0b0d10;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(217, 155, 38, 0.3);
+        }
+
+        /* Page Container & Smooth Transitions */
+        main {
+            flex: 1;
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        .page-view.active {
+            display: block;
+            animation: pageReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pageReveal {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Breadcrumbs */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb span.crumb-link {
+            color: var(--accent);
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .breadcrumb span.crumb-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Banner on Home Page */
+        .hero-banner {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: linear-gradient(135deg, #141820 0%, #0d1015 100%);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 2.5rem;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+        }
+
+        @media (max-width: 900px) {
+            .hero-banner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-light);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-eyebrow::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b0d10;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 155, 38, 0.28);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(217, 155, 38, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .hero-media {
+            position: relative;
+            min-height: 300px;
+            background: #090b0e;
+            overflow: hidden;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-banner:hover .hero-media img {
+            transform: scale(1.03);
+        }
+
+        .hero-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #13171f 0%, transparent 35%);
+        }
+
+        @media (max-width: 900px) {
+            .hero-media::after {
+                background: linear-gradient(180deg, #13171f 0%, transparent 35%);
+            }
+        }
+
+        /* Subcatalog Directory Cards Grid */
+        .section-heading {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-heading h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-heading p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .catalog-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.65rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catalog-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .catalog-card:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .catalog-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-index {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .catalog-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+
+        .catalog-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        .card-link-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .catalog-card:hover .card-link-label span {
+            transform: translateX(4px);
+        }
+
+        .card-link-label span {
+            transition: transform 0.25s ease;
+        }
+
+        /* Clean Sub-Page Layout */
+        .subpage-panel {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .subpage-header {
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .subpage-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .content-grid-2 {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .content-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Dossier / Infobox */
+        .dossier-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+        }
+
+        .dossier-box h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .dossier-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .dossier-table th {
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 0.6rem 0.5rem 0.6rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            width: 42%;
+        }
+
+        .dossier-table td {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Faction Pills */
+        .factions-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .factions-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .faction-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .f-alpha { border-top: 3px solid #3b82f6; color: #93c5fd; }
+        .f-bravo { border-top: 3px solid #ef4444; color: #fca5a5; }
+        .f-charlie { border-top: 3px solid #eab308; color: #fde047; }
+
+        /* Feature Lists & Cards */
+        .feature-list {
+            list-style: none;
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .feature-list li {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.25rem;
+            transition: var(--transition);
+        }
+
+        .feature-list li:hover {
+            border-color: var(--border-accent);
+            transform: translateX(4px);
+        }
+
+        .feature-list strong {
+            color: var(--accent-light);
+        }
+
+        /* Specs Table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .specs-table th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* Screenshots Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-card);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 0.85rem 1rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        /* Video Cards */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
+        }
+
+        .video-thumb {
+            position: relative;
+            height: 175px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            transition: transform 0.4s ease;
+        }
+
+        .video-card:hover .video-thumb img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .video-body {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .video-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .video-body h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .video-body p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        /* External Links Grid */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .ext-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+            display: block;
+        }
+
+        .ext-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-surface-hover);
+            transform: translateY(-3px);
+        }
+
+        .ext-card strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+            color: var(--accent-light);
+        }
+
+        .ext-card span {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.5rem 2rem;
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .credits-info {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .credits-info strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .footer-tag {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--bg-surface);
+            padding: 0.45rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="brand" onclick="openPage('home')">
+            <span class="brand-logo">WARDOGS</span>
+            <span class="brand-tag">Энциклопедия</span>
+        </div>
+
+        <nav class="subcatalog-nav" aria-label="Подкаталоги энциклопедии">
+            <button class="nav-tab active" data-target="home" onclick="openPage('home')">Главная</button>
+            <button class="nav-tab" data-target="about" onclick="openPage('about')">Об игре</button>
+            <button class="nav-tab" data-target="gameplay" onclick="openPage('gameplay')">Цель и геймплей</button>
+            <button class="nav-tab" data-target="modes" onclick="openPage('modes')">Режимы</button>
+            <button class="nav-tab" data-target="steam" onclick="openPage('steam')">Особенности Steam</button>
+            <button class="nav-tab" data-target="specs" onclick="openPage('specs')">Системные требования</button>
+            <button class="nav-tab" data-target="media" onclick="openPage('media')">Трейлеры и фото</button>
+            <button class="nav-tab" data-target="links" onclick="openPage('links')">Ссылки</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- ГЛАВНАЯ СТРАНИЦА (КАТАЛОГ РАЗДЕЛОВ) -->
+    <div id="page-home" class="page-view active">
+        <div class="hero-banner">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Tactical All-Out Warfare FPS</div>
+                <h1>База знаний по игре WARDOGS</h1>
+                <p class="hero-subtitle">Тактический шутер от первого лица на 100 игроков от студии BULKHEAD, где три фракции наемников сражаются за разрушаемые территории Восточной Европы, а экономика решает исход каждого боя.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="openPage('about')">Открыть обзор игры</button>
+                    <a href="https://store.steampowered.com/app/1867240/WARDOGS/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Страница в Steam</a>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/header.jpg" alt="WARDOGS официальный арт из Steam">
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <h2>Подкаталоги энциклопедии</h2>
+            <p>Выберите нужный раздел — откроется отдельная страница с подробной информацией и материалами.</p>
+        </div>
+
+        <div class="catalog-grid">
+            <div class="catalog-card" onclick="openPage('about')">
+                <div>
+                    <div class="card-index">Раздел 01</div>
+                    <h3>Что за игра и о чем она</h3>
+                    <p>Сюжетный сеттинг Восточной Европы, противостояние трех независимых ЧВК и главный принцип экономики «Cash is King».</p>
+                </div>
+                <div class="card-link-label">Перейти в раздел <span>→</span></div>
+            </div>
+
+            <div class="catalog-card" onclick="openPage('gameplay')">
+                <div>
+                    <div class="card-index">Раздел 02</div>
+                    <h3>Что делать и какая цель</h3>
+                    <p>Правила захвата контрольной зоны 2×2 км до 100 очков, заработок капитала, покупка техники и строительство укреплений.</p>
+                </div>
+                <div class="card-link-label">Перейти в раздел <span>→</span></div>
+            </div>
+
+            <div class="catalog-card" onclick="openPage('modes')">
+                <div>
+                    <div class="card-index">Раздел 03</div>
+                    <h3>Игровые режимы</h3>
+                    <p>Масштабный формат All-Out Warfare на 100 бойцов, сражения за горячие точки Hot Zone и свободная система ролей.</p>
+                </div>
+                <div class="card-link-label">Перейти в раздел <span>→</span></div>
+            </div>
+
+            <div class="catalog-card" onclick="openPage('steam')">
+                <div>
+                    <div class="card-index">Раздел 04</div>
+                    <h3>Характеристики из Steam</h3>
+                    <p>Ключевые особенности проекта: постоянный баланс аккаунта, разрушаемость окружения, античит Elytra и модель без Pay-to-Win.</p>
+                </div>
+                <div class="card-link-label">Перейти в раздел <span>→</span></div>
+            </div>
+
+            <div class="catalog-card" onclick="openPage('specs')">
+                <div>
+                    <div class="card-index">Раздел 05</div>
+                    <h3>Системные требования ПК</h3>
+                    <p>Официальные минимальные и рекомендуемые требования к процессору, видеокарте, оперативной памяти и месту на диске.</p>
+                </div>
+                <div class="card-link-label">Перейти в раздел <span>→</span></div>
+            </div>
+
+            <div class="catalog-card" onclick="openPage('media')">
+                <div>
+                    <div class="card-index">Раздел 06</div>
+                    <h3>Трейлеры, геймплей и кадры</h3>
+                    <p>Официальные трейлеры с выставок, живой геймплей битвы трех команд и скриншоты боевых зон из игры.</p>
+                </div>
+                <div class="card-link-label">Перейти в раздел <span>→</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДКАТАЛОГ 1: ОБ ИГРЕ -->
+    <div id="page-about" class="page-view">
+        <div class="breadcrumb">
+            <span class="crumb-link" onclick="openPage('home')">Главная</span>
+            <span>/</span>
+            <span>Что за игра и о чем она</span>
+        </div>
+
+        <div class="subpage-panel">
+            <div class="subpage-header">
+                <div>
+                    <div class="card-index">Раздел 01 // Обзор проекта</div>
+                    <h2>Что за игра WARDOGS и о чем она</h2>
+                </div>
+                <button class="btn btn-outline" onclick="openPage('home')">← Назад в каталог</button>
+            </div>
+
+            <div class="content-grid-2">
+                <div>
+                    <p style="margin-bottom: 1rem;"><strong>WARDOGS</strong> — это масштабный тактический онлайн-шутер от первого лица (FPS), разработанный британской студией <strong>BULKHEAD</strong> и изданный компанией <strong>Team17</strong>. Действие разворачивается в заброшенных индустриальных горах Восточной Европы.</p>
+                    <p style="margin-bottom: 1rem;">В отличие от классических военных шутеров с двумя противоборствующими сторонами, в WARDOGS на одной карте сталкиваются <strong>сразу три армии наемников (ЧВК)</strong>. Линия фронта постоянно меняется, а атака может начаться сразу с нескольких флангов.</p>
+
+                    <div class="factions-row">
+                        <div class="faction-card f-alpha">Фракция Альфа (ЧВК 1)</div>
+                        <div class="faction-card f-bravo">Фракция Браво (ЧВК 2)</div>
+                        <div class="faction-card f-charlie">Фракция Чарли (ЧВК 3)</div>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem;">Главная философия игры выражена девизом <em>«Cash is King»</em> («Деньги правят всем»): каждый боец выступает как наемник, которому платят за результативные действия в бою, а заработанный капитал напрямую определяет доступ к тяжелому вооружению и бронетехнике.</p>
+
+                    <div class="gallery-item">
+                        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/ss_2a8e4c53083353e4110b76838d16667c52a30a4e.1920x1080.jpg" alt="Кадр из игры WARDOGS">
+                        <div class="gallery-caption">Индустриальные зоны и тактические столкновения трех фракций в WARDOGS.</div>
+                    </div>
+                </div>
+
+                <aside class="dossier-box">
+                    <h3>Досье игры</h3>
+                    <table class="dossier-table">
+                        <tr><th>Название</th><td>WARDOGS</td></tr>
+                        <tr><th>Жанр</th><td>Тактический FPS, All-Out Warfare</td></tr>
+                        <tr><th>Разработчик</th><td>BULKHEAD</td></tr>
+                        <tr><th>Издатель</th><td>Team17</td></tr>
+                        <tr><th>Дата выхода</th><td>10 сентября 2026 (Ранний доступ)</td></tr>
+                        <tr><th>Движок</th><td>Unreal Engine 5</td></tr>
+                        <tr><th>Платформа</th><td>ПК (Windows 10 / 11)</td></tr>
+                        <tr><th>Игроков в матче</th><td>До 100 (3 команды)</td></tr>
+                    </table>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДКАТАЛОГ 2: ЧТО ДЕЛАТЬ И ЦЕЛЬ -->
+    <div id="page-gameplay" class="page-view">
+        <div class="breadcrumb">
+            <span class="crumb-link" onclick="openPage('home')">Главная</span>
+            <span>/</span>
+            <span>Что делать в игре и какая цель</span>
+        </div>
+
+        <div class="subpage-panel">
+            <div class="subpage-header">
+                <div>
+                    <div class="card-index">Раздел 02 // Механики и задачи</div>
+                    <h2>Что делать в игре и какая главная цель</h2>
+                </div>
+                <button class="btn btn-outline" onclick="openPage('home')">← Назад в каталог</button>
+            </div>
+
+            <p style="font-size: 1.05rem; margin-bottom: 1.5rem;"><strong>Главная цель матча:</strong> захватить и удерживать активную <strong>Контрольную Зону (Control Zone)</strong> размером 2×2 км на огромной карте, чтобы первой среди трех фракций набрать <strong>100 победных очков</strong>.</p>
+
+            <ul class="feature-list">
+                <li><strong>Захват и удержание точки:</strong> каждые 30 секунд победное очко начисляется той из трех команд, у которой больше всего бойцов находится внутри активной контрольной зоны.</li>
+                <li><strong>Заработок капитала (Cash):</strong> на старте выдается стартовый бюджет (например, $10 000). Деньги начисляются за устранение противников, лечение и оживление союзников, разведку, перевозку отряда и удержание позиций.</li>
+                <li><strong>Покупка снаряжения и техники:</strong> перед высадкой и по ходу боя вы самостоятельно покупаете оружие, броню, боеприпасы, топливо и технику (от легких багги до танков и ударных вертолетов).</li>
+                <li><strong>Строительство и разрушение:</strong> возводите укрытия, баррикады и передовые базы из стройматериалов или уничтожайте вражеские укрепления на разрушаемом поле боя.</li>
+                <li><strong>Координация отряда:</strong> используйте командный и локальный голосовой чат для совместных штурмов, эвакуации раненых и снабжения.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ПОДКАТАЛОГ 3: РЕЖИМЫ -->
+    <div id="page-modes" class="page-view">
+        <div class="breadcrumb">
+            <span class="crumb-link" onclick="openPage('home')">Главная</span>
+            <span>/</span>
+            <span>Режимы игры</span>
+        </div>
+
+        <div class="subpage-panel">
+            <div class="subpage-header">
+                <div>
+                    <div class="card-index">Раздел 03 // Форматы сражений</div>
+                    <h2>Какие режимы есть в WARDOGS</h2>
+                </div>
+                <button class="btn btn-outline" onclick="openPage('home')">← Назад в каталог</button>
+            </div>
+
+            <p style="margin-bottom: 1.5rem;">Разработчики отказались от форматов «Королевской битвы» (Battle Royale) и Extraction-шутеров с поиском выхода. Весь игровой процесс построен вокруг масштабного тактического противостояния трех сторон:</p>
+
+            <div class="catalog-grid" style="margin-bottom: 0;">
+                <div class="catalog-card" style="cursor: default;">
+                    <div>
+                        <div class="card-index">Основной режим</div>
+                        <h3>All-Out Warfare (Царь горы на 3 стороны)</h3>
+                        <p>Масштабный бой на 100 игроков. Три команды сражаются за случайно выбранную зону контроля (2×2 км) внутри большой карты. Благодаря случайному расположению зон и действиям игроков каждый матч развивается по уникальному сценарию.</p>
+                    </div>
+                </div>
+
+                <div class="catalog-card" style="cursor: default;">
+                    <div>
+                        <div class="card-index">Динамические события</div>
+                        <h3>Hot Zone (Горячие зоны)</h3>
+                        <p>Точки повышенной боевой активности на карте, где концентрируются основные силы трех фракций, бронетехника и самые высокие денежные вознаграждения за захват и удержание рубежей.</p>
+                    </div>
+                </div>
+
+                <div class="catalog-card" style="cursor: default;">
+                    <div>
+                        <div class="card-index">Система специализаций</div>
+                        <h3>Свободные тактические роли</h3>
+                        <p>Вместо жестко закрепленных классов вы сами определяете свою роль через снаряжение: штурмовик, боевой медик, инженер-строитель, пилот вертолета, командир танка или снайпер-разведчик.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДКАТАЛОГ 4: ХАРАКТЕРИСТИКИ ИЗ STEAM -->
+    <div id="page-steam" class="page-view">
+        <div class="breadcrumb">
+            <span class="crumb-link" onclick="openPage('home')">Главная</span>
+            <span>/</span>
+            <span>Характеристики и особенности из Steam</span>
+        </div>
+
+        <div class="subpage-panel">
+            <div class="subpage-header">
+                <div>
+                    <div class="card-index">Раздел 04 // Официальные данные Steam</div>
+                    <h2>Характеристики и особенности игры из Steam</h2>
+                </div>
+                <button class="btn btn-outline" onclick="openPage('home')">← Назад в каталог</button>
+            </div>
+
+            <ul class="feature-list">
+                <li><strong>Масштаб 100 игроков и 3 фракции:</strong> одновременные сражения трех команд на одном сервере без сужающегося круга.</li>
+                <li><strong>Постоянная экономика аккаунта:</strong> заработанные деньги сохраняются между матчами — покупка танка или дорогой экипировки является осознанной инвестицией, а гибель на поле боя имеет реальную цену.</li>
+                <li><strong>Отсутствие Pay-to-Win:</strong> в игре нет боевых пропусков (Battle Pass) и покупки игрового преимущества за реальные деньги — вся экономика работает исключительно внутри матчей.</li>
+                <li><strong>Разрушаемость и фортификация:</strong> возможность динамически менять ландшафт боя, возводя оборонительные сооружения или разрушая постройки противника.</li>
+                <li><strong>Реалистичная баллистика и физика техники:</strong> проработанное управление наземным и воздушным транспортом, учет расхода топлива и логистики.</li>
+                <li><strong>Античит и управление:</strong> используется античит уровня ядра <em>Elytra</em>; поддерживаются клавиатура с мышью и геймпады с гибкой настройкой помощи в прицеливании.</li>
+                <li><strong>Ранний доступ (Early Access):</strong> игра вышла в ранний доступ 10 сентября 2026 года; студия BULKHEAD развивает проект совместно с игровым сообществом.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ПОДКАТАЛОГ 5: СИСТЕМНЫЕ ТРЕБОВАНИЯ -->
+    <div id="page-specs" class="page-view">
+        <div class="breadcrumb">
+            <span class="crumb-link" onclick="openPage('home')">Главная</span>
+            <span>/</span>
+            <span>Системные требования</span>
+        </div>
+
+        <div class="subpage-panel">
+            <div class="subpage-header">
+                <div>
+                    <div class="card-index">Раздел 05 // Конфигурация ПК</div>
+                    <h2>Системные требования (ПК / Steam)</h2>
+                </div>
+                <button class="btn btn-outline" onclick="openPage('home')">← Назад в каталог</button>
+            </div>
+
+            <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Официальные минимальные и рекомендуемые характеристики компьютера для запуска WARDOGS (требуется 64-разрядная ОС и широкополосное подключение к интернету):</p>
+
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Компонент</th>
+                        <th>Минимальные требования</th>
+                        <th>Рекомендуемые требования</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Операционная система</strong></td>
+                        <td>Windows 10 (64-bit)</td>
+                        <td>Windows 11 (64-bit)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Процессор (CPU)</strong></td>
+                        <td>Intel Core i5-8600 / AMD Ryzen 5 3500</td>
+                        <td>Intel Core i7-12700K / AMD Ryzen 7 5700X</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Оперативная память (RAM)</strong></td>
+                        <td>16 ГБ ОЗУ</td>
+                        <td>16 ГБ ОЗУ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Видеокарта (GPU)</strong></td>
+                        <td>NVIDIA GTX 1660 / AMD Radeon RX 590</td>
+                        <td>NVIDIA RTX 3070 / AMD Radeon RX 6700 XT</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DirectX</strong></td>
+                        <td>Версия 12</td>
+                        <td>Версия 12</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Место на диске</strong></td>
+                        <td>50 ГБ свободного пространства</td>
+                        <td>50 ГБ свободного пространства</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Целевая производительность</strong></td>
+                        <td>1080p, низкие настройки, 60 FPS (с апскейлингом DLSS/FSR/XeSS)</td>
+                        <td>1440p, средние настройки, 70+ FPS (нативно) или 4K 60+ FPS (апскейл)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ПОДКАТАЛОГ 6: ТРЕЙЛЕРЫ, ГЕЙМПЛЕЙ И ФОТО -->
+    <div id="page-media" class="page-view">
+        <div class="breadcrumb">
+            <span class="crumb-link" onclick="openPage('home')">Главная</span>
+            <span>/</span>
+            <span>Трейлеры, геймплей и скриншоты</span>
+        </div>
+
+        <div class="subpage-panel">
+            <div class="subpage-header">
+                <div>
+                    <div class="card-index">Раздел 06 // Медиаматериалы</div>
+                    <h2>Видео: Трейлеры, геймплей и кадры из WARDOGS</h2>
+                </div>
+                <button class="btn btn-outline" onclick="openPage('home')">← Назад в каталог</button>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumb">
+                        <img src="https://i.ytimg.com/vi/EZT-2ouHU84/hqdefault.jpg" alt="WARDOGS Official Gameplay Trailer">
+                    </div>
+                    <div class="video-body">
+                        <div>
+                            <div class="video-badge">Официальный трейлер</div>
+                            <h3>WARDOGS — Official Gameplay Trailer</h3>
+                            <p>Демонстрация масштабных боев на 100 игроков, разрушаемости окружения, техники и экономики наемников.</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=EZT-2ouHU84" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Смотреть на YouTube</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb">
+                        <img src="https://i.ytimg.com/vi/v1ISv_h_qXY/hqdefault.jpg" alt="WARDOGS Future Games Show Trailer">
+                    </div>
+                    <div class="video-body">
+                        <div>
+                            <div class="video-badge">Трейлер с выставки</div>
+                            <h3>WARDOGS | Gameplay Trailer (Future Games Show)</h3>
+                            <p>Показ штурма контрольной зоны тремя фракциями, работы вертолетов, танков и строительства укреплений.</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=v1ISv_h_qXY" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Смотреть на YouTube</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb">
+                        <img src="https://i.ytimg.com/vi/a3v9nYkNa0U/hqdefault.jpg" alt="WARDOGS Геймплей">
+                    </div>
+                    <div class="video-body">
+                        <div>
+                            <div class="video-badge">Реальный геймплей</div>
+                            <h3>WARDOGS — Битва трех команд (Геймплей)</h3>
+                            <p>Живой игровой процесс: командная координация, покупка снаряжения и захват точек в режиме реального времени.</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=a3v9nYkNa0U" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Смотреть геймплей</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2.5rem; margin-bottom: 0.5rem;">Кадры и иллюстрации из игры</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/header.jpg" alt="WARDOGS Обложка Steam">
+                    <div class="gallery-caption">Официальный постер WARDOGS (Steam Store).</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/ss_2a8e4c53083353e4110b76838d16667c52a30a4e.1920x1080.jpg" alt="WARDOGS Боевая зона">
+                    <div class="gallery-caption">Сражение наемников в индустриальной зоне Восточной Европы.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1867240/ss_6f0d0a1a5e1e4b3c8d9e0f1a2b3c4d5e6f7a8b9c.1920x1080.jpg" onerror="this.src='https://i.ytimg.com/vi/dyE0MrTFrTY/maxresdefault.jpg'" alt="WARDOGS Техника и разрушения">
+                    <div class="gallery-caption">Применение бронетехники и тактических укреплений на карте.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДКАТАЛОГ 7: ОФИЦИАЛЬНЫЕ ССЫЛКИ -->
+    <div id="page-links" class="page-view">
+        <div class="breadcrumb">
+            <span class="crumb-link" onclick="openPage('home')">Главная</span>
+            <span>/</span>
+            <span>Официальные ссылки</span>
+        </div>
+
+        <div class="subpage-panel">
+            <div class="subpage-header">
+                <div>
+                    <div class="card-index">Раздел 07 // Внешние ресурсы</div>
+                    <h2>Официальные ссылки на игру WARDOGS</h2>
+                </div>
+                <button class="btn btn-outline" onclick="openPage('home')">← Назад в каталог</button>
+            </div>
+
+            <div class="links-grid">
+                <a href="https://store.steampowered.com/app/1867240/WARDOGS/" target="_blank" rel="noopener noreferrer" class="ext-card">
+                    <strong>Страница WARDOGS в Steam</strong>
+                    <span>Купить, скачать игру и почитать отзывы сообщества</span>
+                </a>
+                <a href="https://bulkhead.com/games/wardogs" target="_blank" rel="noopener noreferrer" class="ext-card">
+                    <strong>Официальный сайт студии BULKHEAD</strong>
+                    <span>Новости разработки и официальные материалы</span>
+                </a>
+                <a href="https://x.com/wardogs" target="_blank" rel="noopener noreferrer" class="ext-card">
+                    <strong>Официальный аккаунт в X (Twitter)</strong>
+                    <span>Анонсы обновлений, патчноуты и события</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=dyE0MrTFrTY" target="_blank" rel="noopener noreferrer" class="ext-card">
+                    <strong>Обзорный трейлер на YouTube</strong>
+                    <span>Подробный разбор механик экономики и строительства</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="credits-info">
+            <p>Создатель сайта: <strong>Беркут</strong>.</p>
+        </div>
+        <div class="footer-tag">WARDOGS Knowledge Base • 2026</div>
+    </div>
+</footer>
+
+<script>
+    function openPage(pageId) {
+        const pages = document.querySelectorAll('.page-view');
+        pages.forEach(page => {
+            page.classList.remove('active');
+        });
+
+        const targetPage = document.getElementById('page-' + pageId);
+        if (targetPage) {
+            targetPage.classList.add('active');
+        }
+
+        const tabs = document.querySelectorAll('.nav-tab');
+        tabs.forEach(tab => {
+            if (tab.getAttribute('data-target') === pageId) {
+                tab.classList.add('active');
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
